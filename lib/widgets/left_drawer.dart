@@ -1,9 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:myportofolio_mobile/screens/cert_form.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
+
+import 'package:myportofolio_mobile/screens/cert_form.dart';
+import 'package:myportofolio_mobile/screens/cert_list_screen.dart';
+
 import 'package:myportofolio_mobile/screens/project_form.dart';
+import 'package:myportofolio_mobile/screens/project_list_screen.dart';
+
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
+
 import 'package:provider/provider.dart';
 
 class LeftDrawer extends StatelessWidget {
@@ -82,6 +88,18 @@ class LeftDrawer extends StatelessWidget {
 
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
+            title: const Text('See Projects'),
+            // Navigasi ke halaman tambah proyek
+            onTap: () {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => ProjectListScreen()),
+              );
+            },
+          ),
+
+          ListTile(
+            leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Certification'),
             // Navigasi ke halaman tambah proyek
             onTap: () async {
@@ -90,6 +108,18 @@ class LeftDrawer extends StatelessWidget {
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(builder: (context) => CertFormPage()),
+              );
+            },
+          ),
+          
+          ListTile(
+            leading: const Icon(Icons.add_circle_outline),
+            title: const Text('See Certifications'),
+            // Navigasi ke halaman tambah proyek
+            onTap: () {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => CertListScreen()),
               );
             },
           ),

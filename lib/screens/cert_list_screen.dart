@@ -63,7 +63,7 @@ class _CertListScreenState extends State<CertListScreen> {
             );
           }
 
-          // TODO: When certification is empty, return a centered 'No certification found.' message
+          // CHECK: When certification is empty, return a centered 'No certification found.' message
           // wrapped in RefreshIndicator + SingleChildScrollView(physics: AlwaysScrollableScrollPhysics())
           // so pull-to-refresh still works on an empty list.
           final certs = snapshot.data ?? const <Certification>[];
@@ -73,13 +73,18 @@ class _CertListScreenState extends State<CertListScreen> {
               child: LayoutBuilder(
                 builder: (context, constraints) => SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  child: const Center(child: Text('No projects found.')),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: const Center(child: Text('No certifications found.')),
+                  ),
                 ),
               ),
             );
           }
 
-          // TODO: Return a RefreshIndicator (onRefresh: _reload) wrapping a
+          // CHECK: Return a RefreshIndicator (onRefresh: _reload) wrapping a
           // ListView.builder that renders a Card/ListTile for each project
           // (showing project.title, project.techStack, and project.description)
           // and navigates to ProjectDetailScreen(project: project) on tap.
@@ -106,6 +111,7 @@ class _CertListScreenState extends State<CertListScreen> {
                     //     builder: (_) => ProjectDetailScreen(project: cert),
                     //   ),
                     // ),
+                    // TODO: build cert detail screen
                   ),
                 );
               },
