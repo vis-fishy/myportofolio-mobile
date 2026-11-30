@@ -4,7 +4,7 @@ class DetailSection extends StatelessWidget {
   final String title;
   final String value;
 
-  const DetailSection({required this.title, required this.value});
+  const DetailSection({super.key, required this.title, required this.value});
 
   @override
   Widget build(BuildContext context) {
