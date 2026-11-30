@@ -108,7 +108,7 @@ class _CertListScreenState extends State<CertListScreen> {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => CertificationDetailScreen(cert: cert)
+                        builder: (_) => CertificationDetailScreen(cert: cert),
                       ),
                     ),
                   ),
