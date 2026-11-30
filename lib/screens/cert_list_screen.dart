@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/models/certification.dart';
+import 'package:myportofolio_mobile/screens/cert_detail_screen.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 import 'package:provider/provider.dart';
@@ -104,13 +105,12 @@ class _CertListScreenState extends State<CertListScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [Text(cert.publisher), Text(cert.yearDisplay)],
                     ),
-                    // onTap: () => Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (_) => ProjectDetailScreen(project: cert),
-                    //   ),
-                    // ),
-                    // TODO: build cert detail screen
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => CertificationDetailScreen(cert: cert)
+                      ),
+                    ),
                   ),
                 );
               },

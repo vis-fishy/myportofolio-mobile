@@ -53,7 +53,7 @@ class _CertFormPageState extends State<CertFormPage> {
         courseName: _courseName.trim(),
         publisher: _publisher.trim(),
         yearDisplay: _yearPublished.trim(),
-        verificationURL: _verifLink.trim(),
+        verificationUrl: _verifLink.trim(),
       );
 
       await context.read<ApiClient>().createCert(newCert, token: token);
@@ -62,7 +62,7 @@ class _CertFormPageState extends State<CertFormPage> {
       await showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Proyek berhasil ditambahkan!'),
+          title: const Text('Sertifikasi berhasil ditambahkan!'),
           content: Text('$_courseName berhasil disimpan.'),
           actions: [
             TextButton(
@@ -209,7 +209,7 @@ class _CertFormPageState extends State<CertFormPage> {
                     });
                   },
                   validator: (String? value) {
-                    if (value != null) {
+                    if (value != null && value != "") {
                       final uri = Uri.tryParse(value);
                       if (uri == null ||
                           !uri.hasScheme ||

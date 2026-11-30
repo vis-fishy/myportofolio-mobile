@@ -43,7 +43,7 @@ class CertificationDetailScreen extends StatelessWidget {
           const SizedBox(height: 16),
           DetailSection(title: 'Published in', value: cert.yearDisplay),
           const SizedBox(height: 16),
-          DetailSection(title: 'Verification', value: cert.verificationURL),
+          DetailSection(title: 'Verification', value: cert.verificationUrl),
         ],
       ),
     );
