@@ -10,7 +10,7 @@ class Certification {
     required this.courseName,
     required this.publisher,
     required this.yearDisplay,
-    this.verificationURL = '',
+    this.verificationUrl = '',
     this.id,
   });
 
@@ -27,7 +27,7 @@ class Certification {
   @JsonKey(defaultValue: '')
   final String thumbnail;
   @JsonKey(defaultValue: '')
-  final String verificationURL;
+  final String verificationUrl;
 
   Map<String, dynamic> toJson() => _$CertificationToJson(this);
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:myportofolio_mobile/screens/cert_list_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/cert_form.dart';
@@ -57,6 +58,11 @@ class ItemCard extends StatelessWidget {
               MaterialPageRoute(
                 builder: (context) => const ProjectListScreen(),
               ),
+            );
+          } else if (item.name == "Lihat Sertifikasi") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const CertListScreen()),
             );
           }
         },

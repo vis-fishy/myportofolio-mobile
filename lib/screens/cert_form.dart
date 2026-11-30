@@ -1,5 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
+import 'package:myportofolio_mobile/models/certification.dart';
+import 'package:myportofolio_mobile/services/api_client.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
+import 'package:provider/provider.dart';
 
 class CertFormPage extends StatefulWidget {
   const CertFormPage({super.key});
@@ -17,6 +22,8 @@ class _CertFormPageState extends State<CertFormPage> {
   String _verifLink = "";
   String _yearPublished = "";
 
+  bool _isSubmitting = false;
+
   @override
   void initState() {
     super.initState();
@@ -28,6 +35,68 @@ class _CertFormPageState extends State<CertFormPage> {
   void dispose() {
     _yearController.dispose();
     super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final loggedIn = await ensureLoggedIn(context);
+    if (!mounted || !loggedIn) return;
+
+    final token = context.read<AuthState>().token;
+    if (token == null) return;
+
+    setState(() => _isSubmitting = true);
+
+    try {
+      final newCert = Certification(
+        courseName: _courseName.trim(),
+        publisher: _publisher.trim(),
+        yearDisplay: _yearPublished.trim(),
+        verificationUrl: _verifLink.trim(),
+      );
+
+      await context.read<ApiClient>().createCert(newCert, token: token);
+
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: const Text('Sertifikasi berhasil ditambahkan!'),
+          content: Text('$_courseName berhasil disimpan.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      );
+
+      if (mounted) _formKey.currentState!.reset();
+    } on ApiException catch (error) {
+      if (!mounted) return;
+
+      if (error.statusCode == 401) {
+        await context.read<AuthState>().logout();
+        if (!mounted) return;
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Sesi berakhir. Silakan login kembali.'),
+          ),
+        );
+        await ensureLoggedIn(context);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Gagal menyimpan sertifikasi: ${error.message}'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 
   @override
@@ -140,7 +209,7 @@ class _CertFormPageState extends State<CertFormPage> {
                     });
                   },
                   validator: (String? value) {
-                    if (value != null) {
+                    if (value != null && value != "") {
                       final uri = Uri.tryParse(value);
                       if (uri == null ||
                           !uri.hasScheme ||
@@ -163,41 +232,7 @@ class _CertFormPageState extends State<CertFormPage> {
                     style: ButtonStyle(
                       backgroundColor: WidgetStateProperty.all(Colors.indigo),
                     ),
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        showDialog(
-                          context: context,
-                          builder: (context) {
-                            return AlertDialog(
-                              title: const Text(
-                                'Sertifikasi berhasil ditambahkan!',
-                              ),
-                              content: SingleChildScrollView(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text('Nama Course: $_courseName'),
-                                    Text('Penerbit: $_publisher'),
-                                    Text('Tahun Terbit: $_yearPublished'),
-                                    if (_verifLink.trim().isNotEmpty)
-                                      Text('Tautan: $_verifLink'),
-                                  ],
-                                ),
-                              ),
-                              actions: [
-                                TextButton(
-                                  child: const Text('OK'),
-                                  onPressed: () {
-                                    Navigator.pop(context);
-                                    _formKey.currentState!.reset();
-                                  },
-                                ),
-                              ],
-                            );
-                          },
-                        );
-                      }
-                    },
+                    onPressed: _isSubmitting ? null : _submit,
                     child: const Text(
                       "Save",
                       style: TextStyle(color: Colors.white),
