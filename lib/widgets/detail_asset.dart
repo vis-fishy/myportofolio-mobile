@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 class DetailSection extends StatelessWidget {
   final String title;
   final String value;

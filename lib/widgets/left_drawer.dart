@@ -111,7 +111,7 @@ class LeftDrawer extends StatelessWidget {
               );
             },
           ),
-          
+
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('See Certifications'),

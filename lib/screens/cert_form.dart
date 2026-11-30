@@ -89,7 +89,9 @@ class _CertFormPageState extends State<CertFormPage> {
         await ensureLoggedIn(context);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal menyimpan sertifikasi: ${error.message}')),
+          SnackBar(
+            content: Text('Gagal menyimpan sertifikasi: ${error.message}'),
+          ),
         );
       }
     } finally {

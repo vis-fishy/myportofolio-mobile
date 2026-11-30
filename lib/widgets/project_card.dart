@@ -62,9 +62,7 @@ class ItemCard extends StatelessWidget {
           } else if (item.name == "Lihat Sertifikasi") {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const CertListScreen(),
-              ),
+              MaterialPageRoute(builder: (context) => const CertListScreen()),
             );
           }
         },

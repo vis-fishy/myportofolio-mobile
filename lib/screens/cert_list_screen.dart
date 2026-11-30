@@ -67,7 +67,7 @@ class _CertListScreenState extends State<CertListScreen> {
           // wrapped in RefreshIndicator + SingleChildScrollView(physics: AlwaysScrollableScrollPhysics())
           // so pull-to-refresh still works on an empty list.
           final certs = snapshot.data ?? const <Certification>[];
-          if (certs.isEmpty){
+          if (certs.isEmpty) {
             return RefreshIndicator(
               onRefresh: _reload,
               child: LayoutBuilder(
@@ -77,7 +77,9 @@ class _CertListScreenState extends State<CertListScreen> {
                     constraints: BoxConstraints(
                       minHeight: constraints.maxHeight,
                     ),
-                    child: const Center(child: Text('No certifications found.')),
+                    child: const Center(
+                      child: Text('No certifications found.'),
+                    ),
                   ),
                 ),
               ),
@@ -100,10 +102,7 @@ class _CertListScreenState extends State<CertListScreen> {
                     title: Text(cert.courseName),
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(cert.publisher),
-                        Text(cert.yearDisplay),
-                      ],
+                      children: [Text(cert.publisher), Text(cert.yearDisplay)],
                     ),
                     // onTap: () => Navigator.push(
                     //   context,

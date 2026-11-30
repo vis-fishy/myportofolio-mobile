@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/models/certification.dart';
 import 'package:myportofolio_mobile/widgets/detail_asset.dart';
 
-class CertificationDetailScreen extends StatelessWidget{
+class CertificationDetailScreen extends StatelessWidget {
   final Certification cert;
 
   const CertificationDetailScreen({super.key, required this.cert});
@@ -48,5 +48,4 @@ class CertificationDetailScreen extends StatelessWidget{
       ),
     );
   }
-  
 }
